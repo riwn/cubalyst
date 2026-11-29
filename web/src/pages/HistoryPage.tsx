@@ -110,7 +110,9 @@ export function HistoryPage() {
       <table className="history-table">
         <thead>
           <tr>
-            <th />
+            <th>
+              <span className="sr-only">選ぶ</span>
+            </th>
             <th>#</th>
             {sortHeader('date', '日時')}
             <th>モード</th>
@@ -130,7 +132,12 @@ export function HistoryPage() {
             return (
               <tr key={s.id}>
                 <td>
-                  <input type="checkbox" checked={selected.has(s.id)} onChange={() => toggle(s.id)} />
+                  <input
+                    type="checkbox"
+                    checked={selected.has(s.id)}
+                    onChange={() => toggle(s.id)}
+                    aria-label={`#${s.id} を選ぶ`}
+                  />
                 </td>
                 <td className="muted">{s.id}</td>
                 <td>{formatDate(s.solved_at)}</td>
