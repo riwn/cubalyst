@@ -51,6 +51,37 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* iPhone：押したときの灰色の四角を出さず、ダブルタップの拡大待ちを無くし、長押しでボタンの文字が選ばれないように */
+body {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a,
+select,
+label,
+summary {
+  touch-action: manipulation;
+}
+
+button {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* 押した瞬間に少し沈む（押した手応え） */
+button,
+a.button,
+a.button-link {
+  transition: transform 120ms ease-out;
+}
+
+button:active:not(:disabled),
+a.button:active:not(:disabled),
+a.button-link:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
 :focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 2px;
@@ -124,8 +155,10 @@ body {
   white-space: nowrap;
 }
 
-.side-nav a:hover {
-  color: var(--ink);
+@media (hover: hover) {
+  .side-nav a:hover {
+    color: var(--ink);
+  }
 }
 
 .side-nav a svg {
@@ -210,8 +243,10 @@ a.button-link {
   text-decoration: none;
 }
 
-a.button-link:hover {
-  border-color: var(--ink);
+@media (hover: hover) {
+  a.button-link:hover {
+    border-color: var(--ink);
+  }
 }
 
 a.button-link.on-accent {
@@ -277,8 +312,10 @@ button {
   cursor: pointer;
 }
 
-button:hover:not(:disabled) {
-  border-color: var(--ink);
+@media (hover: hover) {
+  button:hover:not(:disabled) {
+    border-color: var(--ink);
+  }
 }
 
 button:disabled {
@@ -893,10 +930,12 @@ code {
   text-decoration: none;
 }
 
-.solve-table td.time a:hover {
-  text-decoration: underline;
-  text-decoration-color: var(--face);
-  text-decoration-thickness: 3px;
+@media (hover: hover) {
+  .solve-table td.time a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--face);
+    text-decoration-thickness: 3px;
+  }
 }
 
 .solve-table td.actions {
@@ -938,8 +977,10 @@ a.button {
   text-decoration: none;
 }
 
-a.button:hover {
-  border-color: var(--ink);
+@media (hover: hover) {
+  a.button:hover {
+    border-color: var(--ink);
+  }
 }
 
 a {
@@ -948,9 +989,11 @@ a {
   text-underline-offset: 3px;
 }
 
-a:hover {
-  text-decoration-color: var(--face);
-  text-decoration-thickness: 3px;
+@media (hover: hover) {
+  a:hover {
+    text-decoration-color: var(--face);
+    text-decoration-thickness: 3px;
+  }
 }
 
 .spacer {
@@ -1019,8 +1062,10 @@ a:hover {
   font-size: inherit;
 }
 
-.history-table .sort-button:hover {
-  color: var(--ink);
+@media (hover: hover) {
+  .history-table .sort-button:hover {
+    color: var(--ink);
+  }
 }
 
 .history-table .sort-mark {
@@ -1370,8 +1415,10 @@ button.on-accent {
   background: var(--surface);
 }
 
-a.kind-badge:hover {
-  opacity: 0.8;
+@media (hover: hover) {
+  a.kind-badge:hover {
+    opacity: 0.8;
+  }
 }
 
 .analysis-marks {
@@ -1472,9 +1519,11 @@ a.kind-badge:hover {
   white-space: nowrap;
 }
 
-.live-link:hover {
-  color: var(--ink);
-  background: color-mix(in srgb, var(--ink) 6%, transparent);
+@media (hover: hover) {
+  .live-link:hover {
+    color: var(--ink);
+    background: color-mix(in srgb, var(--ink) 6%, transparent);
+  }
 }
 
 .live-link.active {
@@ -1629,8 +1678,10 @@ a.kind-badge:hover {
   white-space: nowrap;
 }
 
-.menu-item:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--ink) 7%, transparent);
+@media (hover: hover) {
+  .menu-item:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--ink) 7%, transparent);
+  }
 }
 
 .menu-separator {
@@ -1644,8 +1695,10 @@ button.danger,
   color: var(--error);
 }
 
-button.danger:hover:not(:disabled) {
-  border-color: var(--error);
+@media (hover: hover) {
+  button.danger:hover:not(:disabled) {
+    border-color: var(--error);
+  }
 }
 
 button.danger-solid {
@@ -2143,5 +2196,14 @@ button.danger-solid {
     padding: 0 3px 8px;
     text-align: left;
     white-space: normal;
+  }
+}
+
+/* iPhone：16px より小さい入力欄は、触ったときに画面が拡大されるので、指で操作する端末では 16px にする */
+@media (pointer: coarse) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
   }
 }
