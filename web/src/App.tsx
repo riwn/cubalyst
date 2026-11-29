@@ -52,6 +52,14 @@ const NAV: { to: string; label: string; icon: ReactNode; end?: boolean; match?: 
 /** 左のメニューを重ねて開く（畳めない）画面幅。CSS の @media と合わせる。 */
 const NARROW = '(max-width: 800px)'
 
+/** 画面の名前（読み上げ用の見出し）。h1 のアプリ名の下に置き、各画面の h3 までの段を飛ばさないようにする */
+function pageName(pathname: string): string {
+  if (pathname === '/live') return '中継'
+  if (pathname.startsWith('/settings')) return '設定'
+  const n = NAV.find((x) => x.match?.test(pathname) || (x.end ? pathname === x.to : pathname.startsWith(x.to)))
+  return n?.label ?? 'Cubalyst'
+}
+
 function Placeholder({ title }: { title: string }) {
   return (
     <section>
@@ -153,6 +161,7 @@ export default function App() {
           </nav>
           {drawer && <div className="nav-backdrop" onClick={() => setDrawer(false)} />}
           <main className="app-main">
+            <h2 className="sr-only">{pageName(pathname)}</h2>
             <CubeNotices />
             <Routes>
               <Route path="/" element={<TimerPage />} />

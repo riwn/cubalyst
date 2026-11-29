@@ -200,7 +200,9 @@ export function CaseStatsPanel({ mode, from, to }: { mode: SolveMode; from?: str
                   <th title="標準手順より多く回した手数">標準比</th>
                   <th>伸びしろ</th>
                   <th className="left">メモ</th>
-                  <th />
+                  <th>
+                    <span className="sr-only">練習</span>
+                  </th>
                 </tr>
               </thead>
               <tbody>

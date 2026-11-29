@@ -192,7 +192,7 @@ export function SettingsPage() {
       <section className="panel">
         <h3>import</h3>
         <p className="muted small">JSONのexportファイルを取り込みます。同じ記録（日時・スクランブル・タイムが一致）はスキップします。</p>
-        <input type="file" accept="application/json,.json" onChange={(e) => e.target.files?.[0] && onImport(e.target.files[0])} />
+        <input type="file" accept="application/json,.json" aria-label="取り込む JSON のファイル" onChange={(e) => e.target.files?.[0] && onImport(e.target.files[0])} />
         {importResult && <p>{importResult}</p>}
       </section>
 
